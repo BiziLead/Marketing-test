@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>اصول و مبانی مارکتینگ | Tehran Business School</title>
+<style>
+@import url("https://fonts.bunny.net/css?family=vazirmatn:400,600,700,800,900");
+:root{
+  --bg:#f3efe7; --slide:#fffdf8; --ink:#111b22; --muted:#3f525c; --soft:#eef4f3;
+  --line:rgba(17,27,34,.16); --brand:#006c6f; --brand2:#0fa7a1; --ut:#1583a2;
+  --accent:#e9822b; --danger:#d9503f; --card:#ffffffde; --shadow:0 24px 70px rgba(18,31,40,.16);
+  --glow1:rgba(15,167,161,.28); --glow2:rgba(233,130,43,.20); --glow3:rgba(21,131,162,.20);
+}
+html[data-theme="dark"]{
+  --bg:#071318; --slide:#0c1b22; --ink:#f6fbfc; --muted:#bad0d6; --soft:#102933;
+  --line:rgba(246,251,252,.18); --brand:#44d5d0; --brand2:#86f2d7; --ut:#62d0f2;
+  --accent:#ffb15c; --danger:#ff7e70; --card:rgba(12,31,39,.88); --shadow:0 24px 80px rgba(0,0,0,.35);
+  --glow1:rgba(68,213,208,.24); --glow2:rgba(255,177,92,.16); --glow3:rgba(98,208,242,.18);
+}
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; overflow:hidden; font-family:"Vazirmatn", Tahoma, Arial, sans-serif; background:var(--bg); color:var(--ink);}
+body:before, body:after{content:""; position:fixed; inset:-20%; z-index:0; pointer-events:none; opacity:.98; filter:blur(8px);}
+body:before{background:
+  radial-gradient(circle at 16% 22%, var(--glow1) 0 0, transparent 22%),
+  radial-gradient(circle at 84% 74%, var(--glow2) 0 0, transparent 25%),
+  radial-gradient(circle at 50% 6%, var(--glow3) 0 0, transparent 23%);
+  animation:bgDrift 13s ease-in-out infinite alternate;}
+body:after{background:linear-gradient(115deg, transparent 0 22%, rgba(255,255,255,.12) 23%, transparent 31%, transparent 68%, rgba(0,108,111,.09) 72%, transparent 80%); animation:bgSweep 16s linear infinite;}
+@keyframes bgDrift{0%{transform:translate3d(-2%,1%,0) scale(1.02) rotate(0deg)}50%{transform:translate3d(2%,-2%,0) scale(1.08) rotate(5deg)}100%{transform:translate3d(4%,2%,0) scale(1.04) rotate(-3deg)}}
+@keyframes bgSweep{0%{transform:translateX(-8%) translateY(0)}50%{transform:translateX(7%) translateY(-2%)}100%{transform:translateX(-8%) translateY(0)}}
+.app{height:100%; position:relative; z-index:1; padding:16px; display:grid; grid-template-columns:310px 1fr; gap:16px;}
+.side{height:calc(100vh - 32px); border:1px solid var(--line); border-radius:28px; background:rgba(255,255,255,.56); backdrop-filter: blur(18px); box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;}
+html[data-theme="dark"] .side{background:rgba(8,21,27,.66)}
+.sideHead{padding:20px 18px; display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--line)}
+.seal{width:50px;height:50px;border-radius:18px;background:linear-gradient(135deg,var(--ut),var(--brand)); color:white; display:grid; place-items:center; font-weight:900; font-size:20px; letter-spacing:.5px; box-shadow:0 10px 30px rgba(0,108,111,.23)}
+.sideHead b{font-size:22px; line-height:1.25}.sideHead span{display:block; font-size:16px; color:var(--muted); margin-top:4px}
+.navScroll{padding:12px 12px 16px; overflow:auto; flex:1}.navGroupLabel{font-size:15px; color:var(--muted); margin:12px 8px 8px; font-weight:800}
+.navBtn{width:100%; border:0; background:transparent; color:var(--ink); display:flex; align-items:center; gap:10px; padding:10px 10px; border-radius:18px; cursor:pointer; text-align:right; font-family:inherit; margin-bottom:6px; transition:.25s ease;}
+.navBtn:hover{background:rgba(0,108,111,.08); transform:translateX(-2px)}
+.navBtn.active{background:linear-gradient(135deg,rgba(0,108,111,.18),rgba(15,167,161,.10)); box-shadow:inset 0 0 0 1px rgba(0,108,111,.18)}
+.navNum{min-width:38px;height:38px;border-radius:14px;background:var(--soft); color:var(--brand); display:grid; place-items:center; font-weight:900; font-size:19px}.navText b{display:block; font-size:17px}.navText span{display:block; font-size:14px; color:var(--muted); line-height:1.35; margin-top:2px}
+.sideFoot{border-top:1px solid var(--line); padding:14px 18px; color:var(--muted); font-size:15px; line-height:1.8}
+.deck{height:calc(100vh - 32px); position:relative; border-radius:32px; overflow:hidden; background:var(--slide); box-shadow:var(--shadow); border:1px solid var(--line);}
+.topbar{position:absolute; top:0; right:0; left:0; height:68px; z-index:4; display:flex; align-items:center; justify-content:space-between; padding:0 28px; background:rgba(255,253,248,.78); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+html[data-theme="dark"] .topbar{background:rgba(12,27,34,.75)}
+.branding{display:flex; align-items:center; gap:12px}.utLogo{width:42px;height:42px;border-radius:14px; background:radial-gradient(circle at 45% 35%, #fff 0 6%, transparent 7%), linear-gradient(135deg,var(--ut),var(--brand)); display:grid; place-items:center; color:white; font-weight:900; font-size:15px; box-shadow:0 10px 28px rgba(0,108,111,.22)}
+.branding b{font-size:20px}.branding span{font-size:14px; color:var(--muted); display:block}.controls{display:flex; gap:10px; align-items:center}.ctrl{border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:16px; padding:10px 14px; font-family:inherit; font-size:16px; font-weight:800; cursor:pointer}.ctrl:hover{transform:translateY(-1px)}
+.progress{position:absolute; left:0; right:0; top:68px; height:5px; background:rgba(0,0,0,.05); z-index:5}.bar{height:100%; width:0; background:linear-gradient(90deg,var(--brand),var(--accent)); transition:.3s ease}
+.slides{position:absolute; inset:73px 0 0 0;}
+.slide{position:absolute; inset:0; display:none; padding:28px 38px 28px; opacity:0; transform:translateY(12px); overflow:hidden;}
+.slide.active{display:flex; flex-direction:column; opacity:1; transform:translateY(0); animation:slideIn .42s ease both;}
+@keyframes slideIn{from{opacity:0; transform:translateY(18px) scale(.992)}to{opacity:1; transform:translateY(0) scale(1)}}
+.meta{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px}.pill{display:inline-flex; align-items:center; gap:9px; border:1px solid var(--line); background:var(--soft); color:var(--brand); padding:9px 16px; border-radius:999px; font-weight:900; font-size:18px}.slideNo{font-size:17px; color:var(--muted); font-weight:800}
+.content{flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center}.footer{height:34px; display:flex; align-items:center; justify-content:space-between; gap:14px; color:var(--muted); font-size:17px; margin-top:14px}.teacher{direction:rtl; margin-right:auto; font-weight:800; color:var(--ink)}.teacher b{color:var(--brand)}
+.kicker{color:var(--brand); font-size:22px; font-weight:900; letter-spacing:.2px; margin-bottom:10px}h1,h2,h3,p{margin:0}h1{font-size:clamp(48px,5vw,72px); line-height:1.18; letter-spacing:-1.4px; font-weight:900; max-width:1000px}h2{font-size:clamp(34px,3.5vw,50px); line-height:1.25; font-weight:900; max-width:1120px}h3{font-size:26px; line-height:1.3; font-weight:900}.lead{font-size:clamp(24px,2.1vw,31px); line-height:1.85; color:var(--muted); margin-top:18px; max-width:980px}.smallLead{font-size:22px; line-height:1.75; color:var(--muted); margin-top:10px}.miniNote{font-size:22px; line-height:1.75; color:var(--muted); margin-top:16px}.tag{margin-top:26px; display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:18px; background:rgba(233,130,43,.12); color:var(--accent); font-size:22px; font-weight:900}.tag i{width:14px;height:14px;border-radius:50%;background:var(--accent);display:block; box-shadow:0 0 0 8px rgba(233,130,43,.12)}
+.grid2{display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center}.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:26px}.grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:26px}.card,.canvasCard,.mutedBox,.quoteBox{background:var(--card); border:1px solid var(--line); border-radius:26px; padding:24px; box-shadow:0 10px 35px rgba(18,31,40,.07)}.canvasCard{position:relative; overflow:hidden}.canvasCard:after{content:""; position:absolute; width:120px;height:120px;border-radius:50%; background:var(--glow1); left:-36px; top:-38px; filter:blur(4px); opacity:.65}.card h3,.canvasCard h3{position:relative}.mutedBox{font-size:24px; line-height:1.75; color:var(--muted); margin-top:22px}.quoteBox{font-size:27px; line-height:1.8; font-weight:800; color:var(--ink); margin-top:24px; border-right:8px solid var(--accent)}
+.list{display:grid; gap:12px; margin-top:18px}.list div{font-size:23px; line-height:1.55; background:var(--soft); border:1px solid var(--line); border-radius:18px; padding:13px 15px}.list div:before{content:"•"; color:var(--brand); font-weight:900; margin-left:8px}.matrix{width:100%; border-collapse:separate; border-spacing:0 10px; margin-top:20px}.matrix th{font-size:22px; text-align:right; color:var(--brand); padding:12px 14px}.matrix td{font-size:22px; line-height:1.55; padding:15px 16px; background:var(--soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}.matrix td:first-child,.matrix th:first-child{border-radius:0 16px 16px 0; font-weight:900; color:var(--ink)}.matrix td:last-child,.matrix th:last-child{border-radius:16px 0 0 16px}.flow{display:flex; gap:14px; align-items:stretch; margin-top:30px}.flowItem{flex:1; min-height:170px; border:1px solid var(--line); background:var(--card); border-radius:24px; padding:18px; position:relative; overflow:hidden}.flowItem em{font-style:normal; display:inline-grid; place-items:center; width:42px;height:42px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand2)); color:white; font-weight:900; font-size:21px}.flowItem b{display:block; font-size:24px; margin-top:14px}.flowItem span{display:block; color:var(--muted); font-size:20px; line-height:1.55; margin-top:8px}.formula{direction:ltr; text-align:left; margin-top:26px; font-family:Tahoma, Arial, sans-serif; font-size:clamp(30px,3.2vw,46px); line-height:1.55; font-weight:800; background:var(--soft); border:1px solid var(--line); border-radius:28px; padding:28px}.formula span{color:var(--accent)}
+.segMap{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px}.segCard{min-height:150px; border:1px solid var(--line); border-radius:24px; background:var(--card); padding:20px; position:relative; overflow:hidden}.segCard:before{content:attr(data-code); position:absolute; left:18px; top:14px; width:42px;height:42px; border-radius:16px; display:grid; place-items:center; color:white; background:linear-gradient(135deg,var(--brand),var(--brand2)); font-weight:900; font-size:20px}.segCard b{display:block; font-size:24px; padding-left:44px}.segCard span{display:block; font-size:20px; color:var(--muted); line-height:1.55; margin-top:10px}.compare{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px}.personaCard{display:grid; grid-template-columns:190px 1fr; gap:22px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:30px; padding:26px; margin-top:24px}.avatar{width:170px;height:170px;border-radius:42px;background:linear-gradient(135deg,var(--brand),var(--accent)); display:grid; place-items:center; color:white; font-size:72px; font-weight:900; box-shadow:0 22px 52px rgba(0,108,111,.20)}.bioGrid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}.bioGrid div{background:var(--soft); border:1px solid var(--line); border-radius:16px; padding:12px 14px; font-size:21px; line-height:1.45}.venn{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:26px}.circleBox{min-height:260px; border-radius:999px; background:linear-gradient(135deg,rgba(0,108,111,.18),rgba(15,167,161,.08)); border:1px solid var(--line); padding:44px 34px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center}.circleBox h3{font-size:30px}.circleBox p{font-size:23px; line-height:1.7; color:var(--muted); margin-top:12px}.ladder{display:grid; gap:12px; margin-top:26px}.step{display:grid; grid-template-columns:70px 1fr; gap:15px; align-items:center}.step em{font-style:normal; width:58px;height:58px; border-radius:20px; background:linear-gradient(135deg,var(--brand),var(--accent)); color:white; display:grid; place-items:center; font-weight:900; font-size:25px}.step div{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:18px}.step b{font-size:24px}.step span{font-size:21px; color:var(--muted); margin-right:8px}.quote{font-size:30px; line-height:1.7; font-weight:900; background:linear-gradient(135deg,rgba(0,108,111,.14),rgba(233,130,43,.10)); border:1px solid var(--line); border-radius:30px; padding:30px; margin-top:24px}.quote small{display:block; font-size:22px; color:var(--muted); margin-top:12px; font-weight:700}.badgeRow{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}.badge{font-size:22px; line-height:1.3; font-weight:900; border-radius:999px; background:var(--soft); border:1px solid var(--line); padding:12px 16px; color:var(--brand)}
+
+.avatar.exampleAvatar{font-size:46px;letter-spacing:0;line-height:1;text-align:center}
+.positionMap{position:relative;height:420px;margin-top:26px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(135deg,rgba(0,108,111,.10),rgba(233,130,43,.08));overflow:hidden}
+.positionMap:before,.positionMap:after{content:"";position:absolute;background:var(--line);z-index:1}.positionMap:before{left:50%;top:26px;bottom:52px;width:2px}.positionMap:after{right:40px;left:40px;bottom:50%;height:2px}.axisLabel{position:absolute;font-size:20px;font-weight:900;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;z-index:2}.axisTop{top:18px;left:50%;transform:translateX(-50%)}.axisBottom{bottom:18px;left:50%;transform:translateX(-50%)}.axisRight{right:22px;top:50%;transform:translateY(-50%)}.axisLeft{left:22px;top:50%;transform:translateY(-50%)}
+.mapDot{position:absolute;z-index:3;min-width:145px;text-align:center;border-radius:22px;padding:14px 16px;font-size:21px;font-weight:900;color:var(--ink);background:var(--card);border:2px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.10)}.mapDot.main{border-color:var(--brand);background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;transform:scale(1.05)}
+.touchGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}.touch{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;min-height:140px}.touch b{display:block;font-size:24px;color:var(--brand);margin-bottom:8px}.touch span{display:block;font-size:20px;line-height:1.55;color:var(--muted);font-weight:800}
+.proofStack{display:grid;gap:14px;margin-top:24px}.proof{display:grid;grid-template-columns:70px 1fr;gap:15px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px 18px}.proof em{font-style:normal;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900}.proof b{font-size:24px;display:block}.proof span{font-size:21px;color:var(--muted);line-height:1.5;font-weight:800}
+@media (max-height:740px){.positionMap{height:340px}.touchGrid{grid-template-columns:repeat(2,1fr);gap:10px}.touch{min-height:108px;padding:13px}.touch b{font-size:21px}.touch span{font-size:18px}.proof{padding:12px}.proof b{font-size:21px}.proof span{font-size:18px}.mapDot{font-size:18px;min-width:125px}}
+
+@media (max-width:1100px){.app{grid-template-columns:1fr; padding:8px}.side{display:none}.deck{height:calc(100vh - 16px)}.grid2,.compare,.venn{grid-template-columns:1fr}.grid3,.grid4,.segMap{grid-template-columns:1fr 1fr}.flow{flex-wrap:wrap}.flowItem{min-width:calc(50% - 10px)}}
+@media (max-height:740px){h1{font-size:50px}h2{font-size:36px}.lead{font-size:24px;line-height:1.55}.smallLead,.miniNote{font-size:21px;line-height:1.5}.card,.canvasCard,.mutedBox,.quoteBox{padding:18px}.grid3,.grid4,.segMap{gap:12px;margin-top:18px}.segCard{min-height:128px}.flowItem{min-height:145px}.footer{font-size:15px}.slide{padding:22px 32px}.meta{margin-bottom:12px}}
+.utOfficialLogo{width:100%;height:100%;display:block}.seal,.utLogo{background:#fff!important;padding:2px}.ctrl#fsBtn{display:inline-flex}
+
+.flowItem b.smallEnglish{font-size:21px;letter-spacing:-.7px;white-space:nowrap}
+.jtbdFormula{background:linear-gradient(145deg,rgba(0,108,111,.14),rgba(233,130,43,.10));border:1px solid var(--line);border-radius:32px;padding:28px;box-shadow:0 18px 42px rgba(18,31,40,.10);position:relative;overflow:hidden}
+.jtbdFormula:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;left:-65px;top:-60px;background:var(--glow1);filter:blur(3px);opacity:.72}
+.jtbdTitle{position:relative;font-size:28px;font-weight:900;color:var(--brand);margin-bottom:18px}
+.jtbdLine{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:17px 18px;display:grid;grid-template-columns:125px 1fr;gap:12px;align-items:center}
+.jtbdLine strong{font-size:26px;color:var(--accent);font-weight:900}.jtbdLine span{font-size:22px;line-height:1.55;color:var(--ink);font-weight:850}.jtbdArrow{text-align:center;color:var(--brand);font-size:30px;font-weight:900;line-height:1;margin:7px 0}
+.valueStack{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}.valueCard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;min-height:142px;box-shadow:0 12px 30px rgba(18,31,40,.07);position:relative;overflow:hidden}.valueCard:before{content:attr(data-n);position:absolute;left:16px;top:14px;width:40px;height:40px;border-radius:15px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-size:20px;font-weight:900}.valueCard b{display:block;font-size:23px;font-weight:900;padding-left:42px}.valueCard span{display:block;font-size:19px;line-height:1.55;color:var(--muted);font-weight:800;margin-top:10px}.valueCanvas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.canvasSide{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 12px 34px rgba(18,31,40,.08)}.canvasSide h3{color:var(--brand);margin-bottom:12px}.canvasSide .list div{font-size:21px}.valueEquation{font-size:32px;line-height:1.8;font-weight:900;background:linear-gradient(135deg,rgba(0,108,111,.14),rgba(233,130,43,.10));border:1px solid var(--line);border-radius:30px;padding:26px;margin-top:24px;color:var(--ink)}.valueEquation span{color:var(--accent)}.beforeAfter{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}.weakStrong{border:1px solid var(--line);border-radius:28px;padding:24px;background:var(--card);box-shadow:0 12px 34px rgba(18,31,40,.08)}.weakStrong.weak{border-right:8px solid var(--danger)}.weakStrong.strong{border-right:8px solid var(--brand)}.weakStrong h3{margin-bottom:14px}.weakStrong p{font-size:25px;line-height:1.65;font-weight:900;color:var(--ink)}
+@media (max-height:740px){.valueStack{gap:10px;margin-top:16px}.valueCard{min-height:120px;padding:15px}.valueCard b{font-size:20px}.valueCard span{font-size:17px}.jtbdFormula{padding:20px}.jtbdTitle{font-size:24px}.jtbdLine{padding:12px 14px;grid-template-columns:110px 1fr}.jtbdLine strong{font-size:22px}.jtbdLine span{font-size:19px}.valueEquation{font-size:26px;padding:20px}.canvasSide{padding:18px}.weakStrong p{font-size:22px}}
+
+.offerStack{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}.offerCard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;min-height:150px;box-shadow:0 12px 30px rgba(18,31,40,.07);position:relative;overflow:hidden}.offerCard:before{content:attr(data-n);position:absolute;left:16px;top:14px;width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--brand));color:#fff;display:grid;place-items:center;font-size:21px;font-weight:900}.offerCard b{display:block;font-size:23px;font-weight:900;padding-left:46px;color:var(--ink)}.offerCard span{display:block;font-size:19px;line-height:1.55;color:var(--muted);font-weight:800;margin-top:10px}.offerLadder{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}.ladderStep{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;min-height:170px;box-shadow:0 12px 30px rgba(18,31,40,.07);position:relative}.ladderStep em{font-style:normal;color:var(--accent);font-size:36px;font-weight:900;display:block;direction:ltr;text-align:left}.ladderStep b{display:block;font-size:23px;font-weight:900;margin:5px 0 8px}.ladderStep span{font-size:18px;line-height:1.55;color:var(--muted);font-weight:800}.offerHero{background:linear-gradient(145deg,rgba(0,108,111,.14),rgba(233,130,43,.12));border:1px solid var(--line);border-radius:32px;padding:28px;box-shadow:0 18px 42px rgba(18,31,40,.10)}.offerHero h3{color:var(--brand);margin-bottom:12px}.offerHero p{font-size:25px;line-height:1.7;font-weight:900;color:var(--ink)}.riskGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}.riskCard{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 12px 30px rgba(18,31,40,.07);border-top:7px solid var(--accent)}.riskCard b{display:block;font-size:26px;color:var(--brand);margin-bottom:10px}.riskCard span{font-size:21px;line-height:1.6;color:var(--muted);font-weight:800}@media (max-height:740px){.offerStack{gap:10px;margin-top:16px}.offerCard{min-height:125px;padding:16px}.offerCard b{font-size:20px}.offerCard span{font-size:17px}.offerLadder{gap:8px;margin-top:18px}.ladderStep{min-height:140px;padding:13px}.ladderStep em{font-size:30px}.ladderStep b{font-size:20px}.ladderStep span{font-size:16.5px}.offerHero{padding:20px}.offerHero p{font-size:22px}.riskCard{padding:18px}.riskCard b{font-size:23px}.riskCard span{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="sideHead"><div class="seal"><svg aria-label="لوگوی دانشگاه تهران" class="utOfficialLogo" role="img" viewbox="0 0 100 100"><circle cx="50" cy="50" fill="#1da0c4" r="48"></circle><g fill="#fff"><circle cx="50" cy="5.5" r="4.2"></circle><circle cx="61.5" cy="7.2" r="4.2"></circle><circle cx="72" cy="12.2" r="4.2"></circle><circle cx="81.2" cy="19.8" r="4.2"></circle><circle cx="88.2" cy="29.5" r="4.2"></circle><circle cx="92.6" cy="40.6" r="4.2"></circle><circle cx="94" cy="52" r="4.2"></circle><circle cx="91.9" cy="63.4" r="4.2"></circle><circle cx="86.7" cy="73.8" r="4.2"></circle><circle cx="78.6" cy="82.4" r="4.2"></circle><circle cx="68.4" cy="88.8" r="4.2"></circle><circle cx="56.9" cy="92.3" r="4.2"></circle><circle cx="45.1" cy="92.3" r="4.2"></circle><circle cx="33.6" cy="88.8" r="4.2"></circle><circle cx="23.4" cy="82.4" r="4.2"></circle><circle cx="15.3" cy="73.8" r="4.2"></circle><circle cx="10.1" cy="63.4" r="4.2"></circle><circle cx="8" cy="52" r="4.2"></circle><circle cx="9.4" cy="40.6" r="4.2"></circle><circle cx="13.8" cy="29.5" r="4.2"></circle><circle cx="20.8" cy="19.8" r="4.2"></circle><circle cx="30" cy="12.2" r="4.2"></circle><circle cx="40.5" cy="7.2" r="4.2"></circle></g><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M26 70 C34 60 41 60 47 73" stroke-width="5"></path><path d="M74 70 C66 60 59 60 53 73" stroke-width="5"></path><path d="M18 55 C29 58 37 64 44 76" stroke-width="3.5"></path><path d="M82 55 C71 58 63 64 56 76" stroke-width="3.5"></path><path d="M21 61 C33 64 39 69 46 80" stroke-width="2.6"></path><path d="M79 61 C67 64 61 69 54 80" stroke-width="2.6"></path><path d="M34 82 C41 90 46 88 50 81 C54 88 59 90 66 82" stroke-width="4"></path><path d="M43 17 V33 M36 25 C36 34 43 39 50 39 C57 39 64 34 64 25" stroke-width="4"></path></g><text fill="#fff" font-family="Vazirmatn,Tahoma,Arial" font-size="13" font-weight="900" text-anchor="middle" x="50" y="47">دانشگاه</text><text fill="#fff" font-family="Vazirmatn,Tahoma,Arial" font-size="13" font-weight="900" text-anchor="middle" x="50" y="60">تهران</text></svg></div><div><b>اصول و مبانی مارکتینگ</b><span>فهرست فصل‌ها</span></div></div>
+<div class="navScroll"><div class="navGroupLabel">فصل‌های آماده</div><div id="chapterNav"></div></div>
+<div class="sideFoot">← و → برای جابه‌جایی<br/>کلید T برای حالت روز / شب</div>
+</aside>
+<main class="deck">
+<div class="topbar">
+<div class="branding"><div class="utLogo"><svg aria-label="لوگوی دانشگاه تهران" class="utOfficialLogo" role="img" viewbox="0 0 100 100"><circle cx="50" cy="50" fill="#1da0c4" r="48"></circle><g fill="#fff"><circle cx="50" cy="5.5" r="4.2"></circle><circle cx="61.5" cy="7.2" r="4.2"></circle><circle cx="72" cy="12.2" r="4.2"></circle><circle cx="81.2" cy="19.8" r="4.2"></circle><circle cx="88.2" cy="29.5" r="4.2"></circle><circle cx="92.6" cy="40.6" r="4.2"></circle><circle cx="94" cy="52" r="4.2"></circle><circle cx="91.9" cy="63.4" r="4.2"></circle><circle cx="86.7" cy="73.8" r="4.2"></circle><circle cx="78.6" cy="82.4" r="4.2"></circle><circle cx="68.4" cy="88.8" r="4.2"></circle><circle cx="56.9" cy="92.3" r="4.2"></circle><circle cx="45.1" cy="92.3" r="4.2"></circle><circle cx="33.6" cy="88.8" r="4.2"></circle><circle cx="23.4" cy="82.4" r="4.2"></circle><circle cx="15.3" cy="73.8" r="4.2"></circle><circle cx="10.1" cy="63.4" r="4.2"></circle><circle cx="8" cy="52" r="4.2"></circle><circle cx="9.4" cy="40.6" r="4.2"></circle><circle cx="13.8" cy="29.5" r="4.2"></circle><circle cx="20.8" cy="19.8" r="4.2"></circle><circle cx="30" cy="12.2" r="4.2"></circle><circle cx="40.5" cy="7.2" r="4.2"></circle></g><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M26 70 C34 60 41 60 47 73" stroke-width="5"></path><path d="M74 70 C66 60 59 60 53 73" stroke-width="5"></path><path d="M18 55 C29 58 37 64 44 76" stroke-width="3.5"></path><path d="M82 55 C71 58 63 64 56 76" stroke-width="3.5"></path><path d="M21 61 C33 64 39 69 46 80" stroke-width="2.6"></path><path d="M79 61 C67 64 61 69 54 80" stroke-width="2.6"></path><path d="M34 82 C41 90 46 88 50 81 C54 88 59 90 66 82" stroke-width="4"></path><path d="M43 17 V33 M36 25 C36 34 43 39 50 39 C57 39 64 34 64 25" stroke-width="4"></path></g><text fill="#fff" font-family="Vazirmatn,Tahoma,Arial" font-size="13" font-weight="900" text-anchor="middle" x="50" y="47">دانشگاه</text><text fill="#fff" font-family="Vazirmatn,Tahoma,Arial" font-size="13" font-weight="900" text-anchor="middle" x="50" y="60">تهران</text></svg></div><div><b>Tehran Business School</b><span>Principles &amp; Fundamentals of Marketing</span></div></div>
+<div class="controls"><button class="ctrl" id="themeBtn">حالت شب</button><button class="ctrl" id="fsBtn">تمام‌صفحه</button></div>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="slides">
+<section class="slide active" data-chapter="4" data-key="ch4-cover">
+<div class="meta"><span class="pill">فصل ۴</span><span class="slideNo"></span></div>
+<div class="content grid2"><div><div class="kicker">Segmentation, Targeting, Positioning</div><h1>STP؛ از بازار شلوغ تا انتخاب دقیق</h1><p class="lead">بازاریابی از جایی جدی می‌شود که کسب‌وکار تصمیم می‌گیرد برای چه کسی است، برای چه کسی نیست، و در ذهن مشتری هدف چه معنایی باید بسازد.</p><div class="tag"><i></i> فصل ۴: تصمیم‌گیری درباره بازار هدف</div></div><div class="canvasCard"><h3>سه سؤال اصلی STP</h3><table class="matrix"><tr><td>Segmentation</td><td>چه گروه‌هایی در بازار وجود دارند؟</td></tr><tr><td>Targeting</td><td>روی کدام گروه تمرکز کنیم؟</td></tr><tr><td>Positioning</td><td>در ذهن آن گروه چگونه دیده شویم؟</td></tr></table></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="4" data-key="stp-problem">
+<div class="meta"><span class="pill">مسئله اصلی</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">The Focus Problem</div><h2>یکی از خطاهای رایج کسب‌وکارها این است که فکر می‌کنند محصولشان برای همه مناسب است.</h2><p class="lead">در عمل، چیزی که برای همه طراحی شود، معمولاً برای هیچ‌کس کاملاً قانع‌کننده نیست. STP کمک می‌کند منابع محدود، پیام، محصول، قیمت و کانال روی بخش درست بازار متمرکز شوند.</p><div class="quoteBox">بازاریابی مؤثر از «انتخاب نکردن همه» شروع می‌شود.</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="4" data-key="stp-definition">
+<div class="meta"><span class="pill">تعریف STP</span><span class="slideNo"></span></div>
+<div class="content grid2"><div><div class="kicker">STP Definition</div><h2>STP چارچوبی برای تقسیم بازار، انتخاب جذاب‌ترین بخش‌ها و ساخت جایگاه روشن در ذهن مشتری هدف است.</h2><p class="lead">این چارچوب، داده‌های تحقیقات بازار را به انتخاب‌های استراتژیک تبدیل می‌کند.</p></div><div class="flow"><div class="flowItem"><em>۱</em><b class="smallEnglish">Segmentation</b><span>بازار را به گروه‌های معنادار تقسیم می‌کنیم.</span></div><div class="flowItem"><em>۲</em><b>Targeting</b><span>بخش مناسب‌تر را انتخاب می‌کنیم.</span></div><div class="flowItem"><em>۳</em><b>Positioning</b><span>جایگاه متمایز می‌سازیم.</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="4" data-key="segmentation">
+<div class="meta"><span class="pill">Segmentation</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Market Segmentation</div><h2>Segmentation یعنی تقسیم یک بازار بزرگ و ناهمگن به گروه‌های کوچک‌تر و نسبتاً همگن.</h2><div class="segMap"><div class="segCard" data-code="۱"><b>نیاز</b><span>مشتری دقیقاً چه مسئله‌ای دارد؟</span></div><div class="segCard" data-code="۲"><b>رفتار</b><span>چگونه جست‌وجو، خرید و استفاده می‌کند؟</span></div><div class="segCard" data-code="۳"><b>انگیزه</b><span>چه چیزی او را به اقدام نزدیک می‌کند؟</span></div><div class="segCard" data-code="۴"><b>بودجه</b><span>توان و منطق پرداخت او چیست؟</span></div><div class="segCard" data-code="۵"><b>فوریت</b><span>مسئله برای او چقدر فوری است؟</span></div><div class="segCard" data-code="۶"><b>کانال</b><span>از چه مسیرهایی قابل دسترسی است؟</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="4" data-key="segmentation-models">
+<div class="meta"><span class="pill">مدل‌های Segmentation</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Segmentation Models</div><h2>تقسیم‌بندی فقط دموگرافیک نیست؛ در بازاریابی مدرن، نیاز و Job اهمیت بیشتری پیدا می‌کند.</h2><div class="grid4"><div class="card"><h3>Demographic</h3><p class="smallLead">سن، درآمد، شغل، جنسیت، تحصیلات</p></div><div class="card"><h3>Geographic</h3><p class="smallLead">کشور، شهر، منطقه، اقلیم، دسترسی</p></div><div class="card"><h3>Psychographic</h3><p class="smallLead">سبک زندگی، نگرش، ارزش‌ها، علایق</p></div><div class="card"><h3>Behavioral</h3><p class="smallLead">الگوی خرید، وفاداری، آمادگی، حساسیت قیمت</p></div></div><div class="quoteBox">دو مشتری با سن و شغل مشابه می‌توانند Job کاملاً متفاوتی داشته باشند.</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="4" data-key="segmentation-process">
+<div class="meta"><span class="pill">فرآیند بخش‌بندی</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Segmentation Process</div><h2>برای بخش‌بندی حرفه‌ای باید از داده به الگو و از الگو به تصمیم برسیم.</h2><div class="ladder"><div class="step"><em>۱</em><div><b>تعریف بازار</b><span>مرز بازار و مشتریان بالقوه را مشخص کنید.</span></div></div><div class="step"><em>۲</em><div><b>جمع‌آوری داده</b><span>مصاحبه، پرسشنامه، CRM، فروش و پشتیبانی.</span></div></div><div class="step"><em>۳</em><div><b>یافتن الگوها</b><span>تفاوت‌ها را در هدف، درد، رفتار، بودجه و فوریت پیدا کنید.</span></div></div><div class="step"><em>۴</em><div><b>تعریف سگمنت‌ها</b><span>گروه‌هایی بسازید که برای تصمیم‌گیری قابل استفاده باشند.</span></div></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="4" data-key="targeting">
+<div class="meta"><span class="pill">Targeting</span><span class="slideNo"></span></div>
+<div class="content grid2"><div><div class="kicker">Choosing the Target</div><h2>Targeting یعنی تصمیم بگیریم کدام سگمنت برای تمرکز کسب‌وکار مناسب‌تر است.</h2><p class="lead">سگمنت بزرگ الزاماً بهترین انتخاب نیست. سگمنت خوب باید جذاب، قابل دسترس، سودآور و متناسب با توان واقعی کسب‌وکار باشد.</p></div><div class="canvasCard"><h3>معیارهای ارزیابی سگمنت</h3><div class="list"><div>اندازه و ظرفیت رشد</div><div>سودآوری و ارزش طول عمر مشتری</div><div>شدت رقابت و هزینه جذب</div><div>دسترسی از طریق کانال‌ها</div><div>تناسب با محصول، برند و منابع</div></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="4" data-key="targeting-strategy">
+<div class="meta"><span class="pill">استراتژی Targeting</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Targeting Strategies</div><h2>هر سطح از تمرکز، طراحی پیام، محصول و کانال متفاوتی می‌خواهد.</h2><div class="grid3"><div class="card"><h3>بازار یکپارچه</h3><p class="smallLead">یک پیام برای کل بازار؛ ساده‌تر اما کمتر دقیق.</p></div><div class="card"><h3>چند سگمنت</h3><p class="smallLead">چند گروه با پیام یا پیشنهاد متفاوت؛ پوشش بیشتر و پیچیدگی بالاتر.</p></div><div class="card"><h3>تمرکز نیچ</h3><p class="smallLead">تمرکز عمیق روی یک گروه خاص؛ مناسب برای برندهای نوپا و منابع محدود.</p></div></div><div class="quoteBox">تمرکز یعنی انرژی بازاریابی روی مخاطبی خرج شود که احتمال تبدیل و ارزش بیشتری دارد.</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="4" data-key="positioning-basic">
+<div class="meta"><span class="pill">Positioning</span><span class="slideNo"></span></div>
+<div class="content grid2"><div><div class="kicker">Mental Position</div><h2>Positioning یعنی ساخت یک جایگاه مشخص، ارزشمند و متمایز در ذهن مشتری هدف.</h2><p class="lead">جایگاه‌سازی فقط جمله تبلیغاتی نیست؛ باید در پیام، قیمت، محصول، تجربه خرید، پشتیبانی و محتوا دیده شود.</p></div><div class="canvasCard"><h3>Positioning باید روشن کند:</h3><div class="list"><div>برای چه کسی هستیم؟</div><div>در چه دسته‌ای بازی می‌کنیم؟</div><div>تفاوت اصلی ما چیست؟</div><div>چرا این تفاوت قابل باور است؟</div></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="4" data-key="positioning-statement">
+<div class="meta"><span class="pill">Positioning Statement</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Positioning Formula</div><h2>برای تبدیل جایگاه به تصمیم اجرایی، آن را در یک جمله ساختارمند می‌نویسیم.</h2><div class="formula"><span>For</span> [target audience]<br/>[brand] <span>is the</span> [category]<br/><span>That</span> [point of difference / benefit]<br/><span>Because</span> [reason to believe]</div><div class="mutedBox">نسخه فارسی: برای [مخاطب هدف]، برند ما در دسته [بازار مرجع]، [تفاوت یا منفعت اصلی] را ارائه می‌دهد، چون [دلیل باورپذیری].</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="4" data-key="stp-example">
+<div class="meta"><span class="pill">مثال اجرایی</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Nutrition Coaching Example</div><h2>نمونه STP برای سرویس مشاوره آنلاین تغذیه</h2><div class="compare"><div class="canvasCard"><h3>Target</h3><p class="lead">زنان شاغل ۲۵ تا ۳۵ سال با تجربه رژیم ناموفق، کمبود وقت و نیاز به برنامه قابل اجرا.</p></div><div class="canvasCard"><h3>Positioning</h3><p class="lead">برنامه تغذیه ساده و پایدار برای زنان شاغل پرمشغله.</p></div></div><div class="mutedBox">پیام‌های احتمالی: رژیمی که با زندگی واقعی شما سازگار است؛ بدون برنامه‌های سخت؛ کاهش وزن پایدار، نه فشار موقتی؛ همراهی واقعی، نه فقط یک فایل.</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="4" data-key="stp-mistakes">
+<div class="meta"><span class="pill">اشتباهات رایج</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Common Mistakes</div><h2>STP ضعیف معمولاً از انتخاب‌های مبهم شروع می‌شود.</h2><div class="segMap"><div class="segCard" data-code="!"><b>سگمنت‌سازی سطحی</b><span>فقط بر اساس سن، جنسیت یا شهر</span></div><div class="segCard" data-code="!"><b>انتخاب همه</b><span>وقتی همه هدف باشند، هیچ‌کس هدف واقعی نیست.</span></div><div class="segCard" data-code="!"><b>انتخاب فقط بر اساس بزرگی</b><span>سگمنت بزرگ بدون تناسب، هزینه‌زا می‌شود.</span></div><div class="segCard" data-code="!"><b>جایگاه مبهم</b><span>کلماتی مثل خوب، حرفه‌ای و باکیفیت کافی نیستند.</span></div><div class="segCard" data-code="!"><b>بی‌توجهی به رقبا</b><span>مشتری همیشه با گزینه‌های جایگزین مقایسه می‌کند.</span></div><div class="segCard" data-code="!"><b>ناهماهنگی تجربه</b><span>ادعای جایگاه باید در محصول و خدمت دیده شود.</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="ch5-cover">
+<div class="meta"><span class="pill">فصل ۵</span><span class="slideNo"></span></div>
+<div class="content grid2"><div><div class="kicker">Buyer Persona</div><h1>Persona؛ تبدیل سگمنت هدف به انسان واقعی</h1><p class="lead">بعد از انتخاب سگمنت، هنوز با یک عبارت کلی طرف هستیم. Persona آن سگمنت را به تصویری انسانی، دقیق و قابل استفاده برای تصمیم‌های بازاریابی تبدیل می‌کند.</p><div class="tag"><i></i> فصل ۵: شناخت عمیق مشتری هدف</div></div><div class="personaCard"><div class="avatar exampleAvatar">مثال</div><div><h3>نمونه پرسونا</h3><p class="smallLead">ندا، ۳۱ ساله، شاغل، پرمشغله، تجربه رژیم ناموفق، نگران شکست دوباره، دنبال برنامه ساده و قابل اجرا.</p><div class="bioGrid"><div>هدف: کاهش وزن پایدار</div><div>مانع: کمبود وقت</div><div>نیاز: پیگیری انسانی</div></div></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="persona-why">
+<div class="meta"><span class="pill">چرا Persona؟</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">From Segment to Human</div><h2>سگمنت برای تصمیم استراتژیک لازم است؛ اما برای اجرا کافی نیست.</h2><p class="lead">تیم محتوا، تبلیغات، فروش، محصول و CRM نمی‌توانند هر روز فقط با عبارت «زنان شاغل ۲۵ تا ۳۵ سال» تصمیم دقیق بگیرند. آن‌ها باید مشتری را واضح‌تر ببینند.</p><div class="compare"><div class="canvasCard"><h3>Segment</h3><p class="smallLead">زنان شاغل ۲۵ تا ۳۵ سال، با تجربه رژیم ناموفق و کمبود وقت</p></div><div class="canvasCard"><h3>Persona</h3><p class="smallLead">ندا؛ شاغل، پرمشغله، از شکست دوباره می‌ترسد، برنامه سخت نمی‌خواهد و به همراهی نیاز دارد.</p></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="persona-definition">
+<div class="meta"><span class="pill">تعریف Persona</span><span class="slideNo"></span></div>
+<div class="content grid2"><div><div class="kicker">Persona Definition</div><h2>Persona نماینده نیمه‌واقعی از یک گروه مشتری هدف است که بر اساس داده، تحقیق، رفتار و بینش بازار ساخته می‌شود.</h2><p class="lead">Persona خوب فقط توصیف ظاهری نیست؛ ابزار تصمیم‌گیری برای پیام، محتوا، محصول، فروش و CRM است.</p></div><div class="canvasCard"><h3>Persona شامل چیست؟</h3><div class="list"><div>اهداف و نیازها</div><div>دردها و انگیزه‌ها</div><div>موانع خرید و معیار تصمیم</div><div>رفتار رسانه‌ای و کانال‌ها</div><div>زبان واقعی مشتری</div></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="persona-vs-segment">
+<div class="meta"><span class="pill">Segment vs Persona</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Key Difference</div><h2>Segment گروه بازار را مشخص می‌کند؛ Persona همان گروه را انسانی و اجرایی می‌کند.</h2><table class="matrix"><thead><tr><th>موضوع</th><th>Segment</th><th>Persona</th></tr></thead><tbody><tr><td>ماهیت</td><td>گروه بازار</td><td>نماینده نیمه‌واقعی گروه</td></tr><tr><td>سطح جزئیات</td><td>کلی‌تر</td><td>عمیق‌تر و انسانی‌تر</td></tr><tr><td>کاربرد</td><td>استراتژی بازار</td><td>اجرا، پیام، محتوا، محصول و فروش</td></tr><tr><td>مثال</td><td>زنان شاغل ۲۵ تا ۳۵</td><td>ندا، ۳۱ ساله، کارشناس منابع انسانی</td></tr></tbody></table></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="persona-good-bad">
+<div class="meta"><span class="pill">Persona خوب و بد</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Good Persona / Bad Persona</div><h2>Persona حرفه‌ای باید به تصمیم کمک کند، نه فقط جذاب به نظر برسد.</h2><div class="compare"><div class="canvasCard"><h3>Persona ضعیف</h3><div class="list"><div>سارا، ۳۰ ساله</div><div>عاشق سفر و قهوه</div><div>اهل اینستاگرام</div><div>اطلاعات زیاد، اما بی‌اثر در تصمیم</div></div></div><div class="canvasCard"><h3>Persona حرفه‌ای</h3><div class="list"><div>چرا برنامه قبلی را رها کرده؟</div><div>از چه چیزی می‌ترسد؟</div><div>چه چیزی او را به خرید نزدیک می‌کند؟</div><div>به چه پیام و شواهدی اعتماد می‌کند؟</div></div></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="persona-components">
+<div class="meta"><span class="pill">اجزای Persona</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Persona Components</div><h2>یک Persona کاربردی باید ابعاد تصمیم‌ساز مشتری را روشن کند.</h2><div class="segMap"><div class="segCard" data-code="۱"><b>Context</b><span>زمینه زندگی یا کاری مشتری</span></div><div class="segCard" data-code="۲"><b>JTBD</b><span>کاری که مشتری می‌خواهد انجام دهد</span></div><div class="segCard" data-code="۳"><b>Pain Points</b><span>دردها و نقاط شکست فعلی</span></div><div class="segCard" data-code="۴"><b>Desired Outcomes</b><span>نتیجه مطلوب عملکردی و احساسی</span></div><div class="segCard" data-code="۵"><b>Buying Triggers</b><span>محرک‌هایی که زمان خرید را فعال می‌کنند</span></div><div class="segCard" data-code="۶"><b>Barriers</b><span>تردیدها و موانع اقدام</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="jtbd">
+<div class="meta"><span class="pill">JTBD</span><span class="slideNo"></span></div>
+<div class="content grid2"><div><div class="kicker">Jobs To Be Done</div><h2>JTBD کمک می‌کند بفهمیم مشتری محصول را برای انجام چه کاری وارد زندگی خود می‌کند.</h2><p class="lead">مشتری فقط محصول نمی‌خرد؛ او می‌خواهد در یک موقعیت خاص از وضعیت فعلی به وضعیت مطلوب برسد.</p></div><div class="jtbdFormula">
+<div class="jtbdTitle">فرمول عملی JTBD</div>
+<div class="jtbdLine"><strong>وقتی</strong><span>در یک موقعیت مشخص قرار می‌گیرم</span></div>
+<div class="jtbdArrow">↓</div>
+<div class="jtbdLine"><strong>می‌خواهم</strong><span>یک پیشرفت یا کار مهم را انجام دهم</span></div>
+<div class="jtbdArrow">↓</div>
+<div class="jtbdLine"><strong>تا بتوانم</strong><span>به نتیجه مطلوب عملکردی یا احساسی برسم</span></div>
+</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="persona-pain-outcome">
+<div class="meta"><span class="pill">Pain و Outcome</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Pain Points &amp; Desired Outcomes</div><h2>Persona باید نشان دهد مشتری از چه چیزی دور می‌شود و به چه چیزی نزدیک می‌شود.</h2><div class="venn"><div class="circleBox"><h3>Pain Points</h3><p>سختی برنامه‌های قبلی، کمبود وقت، ترس از شکست دوباره، نداشتن پیگیری، بی‌اعتمادی به راه‌حل‌های آماده</p></div><div class="circleBox"><h3>Desired Outcomes</h3><p>برنامه ساده، حس کنترل، استمرار، کاهش فشار ذهنی، اطمینان از مناسب بودن مسیر</p></div></div><div class="quoteBox">ارزش پیشنهادی قوی از اتصال دقیق Pain به Outcome ساخته می‌شود.</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="triggers-barriers">
+<div class="meta"><span class="pill">Trigger و Barrier</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Buying Triggers &amp; Barriers</div><h2>مشتری فقط با نیاز خرید نمی‌کند؛ زمان، محرک، تردید و ریسک ذهنی هم نقش دارند.</h2><div class="compare"><div class="canvasCard"><h3>Buying Triggers</h3><div class="list"><div>تجربه شکست دوباره</div><div>رویداد نزدیک یا فشار اجتماعی</div><div>توصیه پزشک یا اطرافیان</div><div>دیدن نتیجه فرد مشابه</div></div></div><div class="canvasCard"><h3>Barriers to Purchase</h3><div class="list"><div>ترس از پرداخت و نتیجه نگرفتن</div><div>بی‌اعتمادی به رژیم‌های آماده</div><div>نگرانی از سختی اجرا</div><div>ابهام درباره فرایند و پشتیبانی</div></div></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="decision-trust">
+<div class="meta"><span class="pill">معیار تصمیم و اعتماد</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Decision Criteria &amp; Sources of Trust</div><h2>Persona باید روشن کند مشتری با چه معیارهایی مقایسه می‌کند و به چه شواهدی اعتماد دارد.</h2><div class="grid3"><div class="card"><h3>معیار تصمیم</h3><p class="smallLead">سادگی اجرا، شخصی‌سازی، پشتیبانی، قیمت، مدت زمان، شفافیت مسیر</p></div><div class="card"><h3>منابع اعتماد</h3><p class="smallLead">تجربه مشتریان مشابه، تخصص، نمونه برنامه، توضیح فرایند، تضمین یا کاهش ریسک</p></div><div class="card"><h3>اثر روی فروش</h3><p class="smallLead">پیام فروش باید دقیقاً با معیارهای تصمیم و تردیدهای Persona هماهنگ باشد.</p></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="voc">
+<div class="meta"><span class="pill">Voice of Customer</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Customer Language</div><h2>زبان واقعی مشتری، مواد خام پیام‌نویسی و محتواست.</h2><div class="quote">«من اولش خوب شروع می‌کنم، ولی بعد از چند روز به‌هم می‌ریزم.»<small>نشانه: مسئله اصلی فقط شروع کردن نیست؛ ادامه دادن است.</small></div><div class="quote">«برنامه‌هایی که بهم دادن با زندگی کاری من جور نبود.»<small>نشانه: پیام باید روی سازگاری با زندگی واقعی تأکید کند.</small></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="persona-opportunities">
+<div class="meta"><span class="pill">فرصت‌های بازاریابی</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Marketing Opportunities</div><h2>Persona زمانی ارزشمند است که به تصمیم‌های عملی در بازاریابی وصل شود.</h2><div class="grid4"><div class="card"><h3>محتوا</h3><p class="smallLead">موضوعات آموزشی براساس سؤال‌ها، دردها و اعتراضات Persona</p></div><div class="card"><h3>تبلیغات</h3><p class="smallLead">پیام همدلانه، ضدسرزنش و متمرکز بر سادگی و استمرار</p></div><div class="card"><h3>محصول</h3><p class="smallLead">قابلیت‌های مرتبط با پشتیبانی، جایگزین غذایی و اجرای آسان</p></div><div class="card"><h3>فروش</h3><p class="smallLead">پاسخ شفاف به قیمت، ریسک، تفاوت با گزینه‌های آماده و فرایند شخصی‌سازی</p></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="5" data-key="persona-application">
+<div class="meta"><span class="pill">کاربرد Persona در تیم‌ها</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Cross-functional Persona</div><h2>Persona فقط ابزار تیم مارکتینگ نیست؛ زبان مشترک تصمیم‌گیری در کل کسب‌وکار است.</h2><div class="flow"><div class="flowItem"><em>۱</em><b>Content</b><span>چه موضوع و لحنی انتخاب شود؟</span></div><div class="flowItem"><em>۲</em><b>Ads</b><span>چه Hook و وعده‌ای نمایش داده شود؟</span></div><div class="flowItem"><em>۳</em><b>Sales</b><span>به چه اعتراضاتی پاسخ داده شود؟</span></div><div class="flowItem"><em>۴</em><b>Product</b><span>چه قابلیت‌هایی مهم‌تر هستند؟</span></div><div class="flowItem"><em>۵</em><b>CRM</b><span>چه پیامی در چه زمانی ارسال شود؟</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="6" data-key="ch6-cover">
+<div class="meta"><span class="pill">فصل ۶</span><span class="slideNo"></span></div>
+<div class="content grid2"><div><div class="kicker">Advanced Positioning</div><h1>Positioning؛ ساخت جایگاه ذهنی قابل دفاع</h1><p class="lead">در این فصل، جایگاه‌سازی را از یک جمله تبلیغاتی جدا می‌کنیم و آن را به یک تصمیم استراتژیک درباره ذهن مشتری، رقبا، دسته بازار و تجربه واقعی تبدیل می‌کنیم.</p><div class="tag"><i></i> فصل ۶: از ادعا تا جایگاه واقعی در ذهن مشتری</div></div><div class="canvasCard"><h3>سؤال محوری فصل</h3><table class="matrix"><tr><td>برای چه کسی؟</td><td>جایگاه فقط در ذهن مشتری هدف ساخته می‌شود.</td></tr><tr><td>در کدام دسته؟</td><td>مشتری ما را با چه گزینه‌هایی مقایسه می‌کند؟</td></tr><tr><td>چرا ما؟</td><td>تفاوت معنادار و باورپذیر ما چیست؟</td></tr></table></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="6" data-key="positioning-definition">
+<div class="meta"><span class="pill">تعریف Positioning</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Positioning Definition</div><h2>Positioning یعنی طراحی و تثبیت یک معنای روشن، متمایز و باورپذیر در ذهن مشتری هدف نسبت به گزینه‌های جایگزین.</h2><div class="quoteBox">وقتی مشتری به یک مسئله یا دسته محصول فکر می‌کند، ما می‌خواهیم با چه معنایی در ذهن او ظاهر شویم؟</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="6" data-key="positioning-why">
+<div class="meta"><span class="pill">چرا Positioning مهم است؟</span><span class="slideNo"></span></div>
+<div class="content grid2"><div><div class="kicker">Crowded Market Problem</div><h2>در بازار شلوغ، برند بدون جایگاه روشن به یک گزینه قابل تعویض تبدیل می‌شود.</h2><p class="lead">اگر جایگاه مشخص نباشد، مشتری تفاوت را نمی‌فهمد، انتخاب را عقب می‌اندازد یا تصمیم را فقط بر اساس قیمت می‌گیرد.</p></div><div class="list"><div>گزینه‌های مشابه زیاد می‌شوند</div><div>رقابت قیمتی شدیدتر می‌شود</div><div>مزیت محصول در ذهن مشتری گم می‌شود</div><div>اعتماد و فوریت تصمیم کاهش پیدا می‌کند</div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="6" data-key="positioning-experience">
+<div class="meta"><span class="pill">جایگاه در ذهن مشتری ساخته می‌شود</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Not a Brandbook Claim</div><h2>Positioning چیزی نیست که فقط در برندبوک نوشته شود؛ باید در تجربه واقعی مشتری تأیید شود.</h2><div class="touchGrid"><div class="touch"><b>پیام تبلیغاتی</b><span>اولین وعده‌ای که مشتری می‌بیند.</span></div><div class="touch"><b>صفحه فرود</b><span>اولین تجربه جدی از ارزش و تمایز.</span></div><div class="touch"><b>قیمت‌گذاری</b><span>پیامی درباره جایگاه، کیفیت و ارزش ادراک‌شده.</span></div><div class="touch"><b>پشتیبانی</b><span>تجربه‌ای که ادعای برند را اثبات یا تخریب می‌کند.</span></div></div><div class="quoteBox">اگر وعده «سادگی» است، فرایند خرید و استفاده هم باید واقعاً ساده باشد.</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="6" data-key="simple-vs-advanced">
+<div class="meta"><span class="pill">Positioning ساده و پیشرفته</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Simple vs Advanced</div><h2>Positioning پیشرفته فقط یک جمله معرفی نیست؛ طراحی ساختار ذهنی بازار است.</h2><table class="matrix"><thead><tr><th>موضوع</th><th>Positioning ساده</th><th>Positioning پیشرفته</th></tr></thead><tbody><tr><td>تمرکز</td><td>جمله معرفی برند</td><td>ادراک مشتری و ساختار رقابت</td></tr><tr><td>مبنای تصمیم</td><td>مزیت محصول</td><td>مشتری، رقبا، دسته بازار و تجربه</td></tr><tr><td>خروجی</td><td>یک Statement</td><td>نقشه جایگاه، POP، POD، RTB و پیام</td></tr><tr><td>خطر اصلی</td><td>کلی‌گویی</td><td>ناهماهنگی بین ادعا و تجربه</td></tr></tbody></table></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="6" data-key="positioning-components">
+<div class="meta"><span class="pill">اجزای Positioning پیشرفته</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Positioning Components</div><h2>برای ساخت جایگاه قابل دفاع باید چند تصمیم کلیدی هم‌زمان گرفته شود.</h2><div class="segMap"><div class="segCard" data-code="۱"><b>Target Customer</b><span>جایگاه برای چه مشتری هدفی ساخته می‌شود؟</span></div><div class="segCard" data-code="۲"><b>Market Category</b><span>در ذهن مشتری در چه دسته‌ای قرار می‌گیریم؟</span></div><div class="segCard" data-code="۳"><b>Competitive Frame</b><span>مشتری ما را با چه گزینه‌هایی مقایسه می‌کند؟</span></div><div class="segCard" data-code="۴"><b>POP / POD</b><span>کجا شبیه بازاریم و کجا متفاوتیم؟</span></div><div class="segCard" data-code="۵"><b>RTB</b><span>چرا مشتری باید ادعای ما را باور کند؟</span></div><div class="segCard" data-code="۶"><b>Experience Alignment</b><span>آیا تجربه واقعی با جایگاه هماهنگ است؟</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="6" data-key="market-category">
+<div class="meta"><span class="pill">Market Category</span><span class="slideNo"></span></div>
+<div class="content grid2"><div><div class="kicker">Category Choice</div><h2>دسته بازار تعیین می‌کند مشتری شما را با چه چیزی مقایسه کند.</h2><p class="lead">تغییر دسته ذهنی می‌تواند معیارهای انتخاب مشتری را عوض کند؛ از قیمت و سرعت، به تخصص، همراهی، شخصی‌سازی و نتیجه پایدار.</p></div><div class="canvasCard"><h3>یک خدمت تغذیه آنلاین می‌تواند در چند دسته دیده شود:</h3><div class="list"><div>رژیم آنلاین</div><div>مشاوره تغذیه</div><div>کوچینگ سبک زندگی</div><div>برنامه شخصی‌سازی‌شده سلامت</div></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="6" data-key="competitive-frame">
+<div class="meta"><span class="pill">Competitive Frame</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Direct &amp; Indirect Alternatives</div><h2>رقیب فقط برند مشابه نیست؛ هر گزینه‌ای است که مشتری می‌تواند به‌جای شما انتخاب کند.</h2><div class="grid3"><div class="card"><h3>رقیب مستقیم</h3><p class="smallLead">برندهایی که همان خدمت یا محصول را ارائه می‌دهند.</p></div><div class="card"><h3>جایگزین غیرمستقیم</h3><p class="smallLead">راه‌حل‌های رایگان، مشاوره دوستان، فایل آماده، اپلیکیشن یا محتوای آنلاین.</p></div><div class="card"><h3>بی‌عملی</h3><p class="smallLead">گاهی مهم‌ترین رقیب این است که مشتری فعلاً هیچ اقدامی نکند.</p></div></div><div class="quoteBox">Positioning باید روشن کند چرا انتخاب ما نسبت به این گزینه‌ها منطقی‌تر، کم‌ریسک‌تر یا ارزشمندتر است.</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="6" data-key="pop-pod-rtb">
+<div class="meta"><span class="pill">POP / POD / RTB</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Difference &amp; Believability</div><h2>جایگاه قوی فقط متفاوت نیست؛ تفاوت آن باید برای مشتری مهم و باورپذیر باشد.</h2><div class="proofStack"><div class="proof"><em>۱</em><div><b>POP — Points of Parity</b><span>حداقل انتظاراتی که باید داشته باشید تا اصلاً در دسته پذیرفته شوید.</span></div></div><div class="proof"><em>۲</em><div><b>POD — Points of Difference</b><span>تفاوت‌های معناداری که باعث انتخاب شما می‌شوند.</span></div></div><div class="proof"><em>۳</em><div><b>RTB — Reason to Believe</b><span>شواهد، تجربه، تخصص یا مکانیزمی که ادعای شما را قابل باور می‌کند.</span></div></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="6" data-key="perceptual-map">
+<div class="meta"><span class="pill">Perceptual Map</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Perceptual Map</div><h2>نقشه ادراکی کمک می‌کند جایگاه برندها را بر اساس دو معیار مهم مشتری ببینیم.</h2><div class="positionMap"><span class="axisLabel axisTop">شخصی‌سازی بالا</span><span class="axisLabel axisBottom">عمومی و آماده</span><span class="axisLabel axisRight">اجرای ساده</span><span class="axisLabel axisLeft">اجرای سخت</span><span class="mapDot" style="right:12%;top:62%">فایل رژیم آماده</span><span class="mapDot" style="left:12%;top:28%">کلینیک تخصصی</span><span class="mapDot" style="right:16%;top:24%">اپ رژیم</span><span class="mapDot main" style="left:29%;top:35%">برند ما</span></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="6" data-key="positioning-statement-advanced">
+<div class="meta"><span class="pill">Positioning Statement</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Statement Formula</div><h2>Statement نهایی باید انتخاب‌های استراتژیک را در یک جمله دقیق و قابل استفاده جمع کند.</h2><div class="formula">For <span>[Target Customer]</span><br/>Brand is <span>[Category]</span><br/>That <span>[Main Benefit / Difference]</span><br/>Because <span>[Reason to Believe]</span></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="6" data-key="positioning-summary">
+<div class="meta"><span class="pill">جمع‌بندی فصل ۶</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Positioning Summary</div><h2>جایگاه‌سازی یعنی انتخاب کنیم در ذهن مشتری هدف، نسبت به گزینه‌های جایگزین، با چه معنای متمایز و قابل باوری شناخته شویم.</h2><div class="flow"><div class="flowItem"><em>۱</em><b>مشتری هدف</b><span>جایگاه برای همه ساخته نمی‌شود.</span></div><div class="flowItem"><em>۲</em><b>دسته بازار</b><span>مقایسه ذهنی مشتری را تعریف می‌کند.</span></div><div class="flowItem"><em>۳</em><b>تمایز</b><span>باید مهم، روشن و قابل دفاع باشد.</span></div><div class="flowItem"><em>۴</em><b>باورپذیری</b><span>بدون RTB، تمایز فقط ادعاست.</span></div><div class="flowItem"><em>۵</em><b>تجربه</b><span>تمام نقاط تماس باید جایگاه را تأیید کنند.</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="7" data-key="ch7-cover">
+<div class="meta"><span class="pill">فصل ۷</span><span class="slideNo"></span></div>
+<div class="content grid2"><div><div class="kicker">Value Proposition</div><h1>ارزش پیشنهادی؛ دلیل توجه، اعتماد و خرید</h1><p class="lead">بعد از جایگاه‌سازی، باید مشخص کنیم دقیقاً چه ارزشی برای کدام مشتری می‌سازیم و چرا این ارزش برای او مهم، قابل فهم، متفاوت و قابل خرید است.</p><div class="tag"><i></i> فصل ۷: تبدیل شناخت مشتری به وعده ارزشمند</div></div><div class="canvasCard"><h3>سؤال محوری فصل</h3><table class="matrix"><tr><td>برای چه کسی؟</td><td>مشتری هدف مشخص</td></tr><tr><td>چه مشکلی؟</td><td>نیاز، درد یا Job مهم</td></tr><tr><td>چه نتیجه‌ای؟</td><td>ارزش قابل لمس و قابل باور</td></tr></table></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="7" data-key="value-definition">
+<div class="meta"><span class="pill">تعریف Value Proposition</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Definition</div><h2>Value Proposition بیان روشن، مشتری‌محور و قابل باور از ارزشی است که محصول یا خدمت برای یک مشتری مشخص ایجاد می‌کند.</h2><div class="quoteBox">ما برای چه کسی، چه مشکلی را، با چه راه‌حلی، به چه شکل بهتر یا متفاوت‌تری حل می‌کنیم؟</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="7" data-key="value-vs-concepts">
+<div class="meta"><span class="pill">تفاوت مفاهیم نزدیک</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Value Proposition vs Other Concepts</div><h2>ارزش پیشنهادی با جایگاه‌سازی، Offer، شعار و Feature یکی نیست.</h2><table class="matrix"><thead><tr><th>مفهوم</th><th>سؤال اصلی</th><th>نقش در بازاریابی</th></tr></thead><tbody><tr><td>Positioning</td><td>در ذهن مشتری چگونه دیده شویم؟</td><td>جایگاه ذهنی نسبت به رقبا</td></tr><tr><td>Value Proposition</td><td>چه ارزشی به مشتری می‌دهیم؟</td><td>دلیل توجه، اعتماد و خرید</td></tr><tr><td>Offer</td><td>ارزش را در چه قالبی می‌فروشیم؟</td><td>پیشنهاد مشخص قابل خرید</td></tr><tr><td>Feature</td><td>محصول چه ویژگی‌ای دارد؟</td><td>جزئیات محصول، نه الزاماً ارزش ادراک‌شده</td></tr></tbody></table></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="7" data-key="value-why">
+<div class="meta"><span class="pill">چرا Value Proposition مهم است؟</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Business Impact</div><h2>ارزش پیشنهادی خوب فقط یک جمله تبلیغاتی نیست؛ روی فروش، تبلیغات، لندینگ‌پیج و حتی طراحی محصول اثر می‌گذارد.</h2><div class="grid4"><div class="card"><h3>فروش</h3><p class="smallLead">مشتری می‌فهمد دقیقاً چه چیزی گیرش می‌آید.</p></div><div class="card"><h3>تبلیغات</h3><p class="smallLead">توجه سطحی به علاقه و اقدام نزدیک می‌شود.</p></div><div class="card"><h3>Landing Page</h3><p class="smallLead">چند ثانیه اول صفحه، دلیل ادامه دادن را می‌سازد.</p></div><div class="card"><h3>محصول</h3><p class="smallLead">وعده ارزش باید در تجربه واقعی محصول دیده شود.</p></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="7" data-key="value-components">
+<div class="meta"><span class="pill">اجزای Value Proposition</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Core Components</div><h2>یک ارزش پیشنهادی قوی از چند جزء تصمیم‌ساز ساخته می‌شود.</h2><div class="valueStack"><div class="valueCard" data-n="۱"><b>مشتری هدف</b><span>ارزش برای چه کسی طراحی شده است؟</span></div><div class="valueCard" data-n="۲"><b>مسئله یا Job</b><span>مشتری چه نیاز یا درد مهمی دارد؟</span></div><div class="valueCard" data-n="۳"><b>نتیجه مطلوب</b><span>مشتری بعد از استفاده به چه وضعیتی نزدیک می‌شود؟</span></div><div class="valueCard" data-n="۴"><b>راه‌حل</b><span>ارزش از چه مکانیزمی ایجاد می‌شود؟</span></div><div class="valueCard" data-n="۵"><b>تمایز</b><span>چرا این راه‌حل نسبت به گزینه‌ها بهتر است؟</span></div><div class="valueCard" data-n="۶"><b>کاهش ریسک</b><span>چه مانع یا تردیدی کم می‌شود؟</span></div><div class="valueCard" data-n="۷"><b>باورپذیری</b><span>چرا باید ادعا را باور کنند؟</span></div><div class="valueCard" data-n="۸"><b>زبان ساده</b><span>آیا مشتری سریع آن را می‌فهمد؟</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="7" data-key="value-formula">
+<div class="meta"><span class="pill">فرمول پایه</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Value Proposition Formula</div><h2>فرمول پایه کمک می‌کند ارزش پیشنهادی از حالت مبهم خارج شود.</h2><div class="valueEquation">برای <span>[مشتری هدف]</span> که <span>[مشکل / نیاز / Job]</span> دارد،<br/>محصول یا خدمت ما <span>[راه‌حل]</span> ارائه می‌دهد،<br/>تا بتواند <span>[نتیجه مطلوب]</span> را به دست آورد،<br/>بدون اینکه <span>[مانع یا درد رایج]</span> را تجربه کند.</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="7" data-key="value-canvas">
+<div class="meta"><span class="pill">Value Proposition Canvas</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Canvas Logic</div><h2>Canvas ارزش پیشنهادی، تناسب بین نیاز مشتری و طراحی محصول را روشن می‌کند.</h2><div class="valueCanvas"><div class="canvasSide"><h3>Customer Profile</h3><div class="list"><div>Customer Jobs</div><div>Pains</div><div>Gains</div></div></div><div class="canvasSide"><h3>Value Map</h3><div class="list"><div>Products &amp; Services</div><div>Pain Relievers</div><div>Gain Creators</div></div></div></div><div class="quoteBox">هدف Canvas این است که محصول فقط «ساخته» نشود؛ با مسئله واقعی مشتری Fit شود.</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="7" data-key="feature-vs-value">
+<div class="meta"><span class="pill">Feature vs Value</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">From Feature to Benefit</div><h2>مشتری Feature نمی‌خرد؛ مشتری نتیجه، آسودگی، پیشرفت، کاهش ریسک و احساس بهتر می‌خرد.</h2><table class="matrix"><thead><tr><th>Feature</th><th>Benefit / Value</th></tr></thead><tbody><tr><td>چک‌این هفتگی</td><td>تنها نمی‌مانید و احتمال رها کردن برنامه کمتر می‌شود.</td></tr><tr><td>برنامه شخصی‌سازی‌شده</td><td>برنامه با زمان، سبک زندگی و غذاهای روزمره شما هماهنگ است.</td></tr><tr><td>جایگزین غذایی</td><td>در محل کار، سفر یا مهمانی برنامه به‌هم نمی‌ریزد.</td></tr><tr><td>مشاوره آنلاین</td><td>بدون رفت‌وآمد و اتلاف وقت می‌توانید برنامه بگیرید.</td></tr></tbody></table></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="7" data-key="weak-strong-value">
+<div class="meta"><span class="pill">مثال ضعیف و قوی</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Weak vs Strong Proposition</div><h2>ارزش پیشنهادی خوب، فقط نمی‌گوید چه می‌فروشیم؛ نشان می‌دهد چرا برای مشتری مهم است.</h2><div class="beforeAfter"><div class="weakStrong weak"><h3>ضعیف</h3><p>ما برنامه رژیم آنلاین ارائه می‌دهیم.</p></div><div class="weakStrong strong"><h3>قوی‌تر</h3><p>برنامه تغذیه شخصی‌سازی‌شده برای زنان شاغل پرمشغله که می‌خواهند بدون رژیم‌های سخت، کاهش وزن پایدار را تجربه کنند.</p></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="7" data-key="value-checklist">
+<div class="meta"><span class="pill">چک‌لیست نهایی</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Validation Checklist</div><h2>قبل از نهایی‌کردن ارزش پیشنهادی، باید چند سؤال کلیدی را جواب بدهیم.</h2><div class="segMap"><div class="segCard" data-code="؟"><b>وضوح</b><span>آیا مشتری سریع می‌فهمد این برای اوست؟</span></div><div class="segCard" data-code="؟"><b>اهمیت</b><span>آیا مسئله برای مشتری واقعاً مهم است؟</span></div><div class="segCard" data-code="؟"><b>تمایز</b><span>آیا با گزینه‌های دیگر فرق معنادار داریم؟</span></div><div class="segCard" data-code="؟"><b>باورپذیری</b><span>آیا شواهد کافی برای وعده وجود دارد؟</span></div><div class="segCard" data-code="؟"><b>زبان مشتری</b><span>آیا از واژه‌های خود بازار استفاده کرده‌ایم؟</span></div><div class="segCard" data-code="؟"><b>تجربه واقعی</b><span>آیا محصول واقعاً وعده را تحویل می‌دهد؟</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="7" data-key="value-summary">
+<div class="meta"><span class="pill">جمع‌بندی فصل ۷</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Value Proposition Summary</div><h2>ارزش پیشنهادی یعنی پاسخ روشن به اینکه مشتری چرا باید به ما توجه کند، به ما اعتماد کند و در نهایت ما را انتخاب کند.</h2><div class="flow"><div class="flowItem"><em>۱</em><b>مشتری</b><span>ارزش برای یک مخاطب مشخص طراحی می‌شود.</span></div><div class="flowItem"><em>۲</em><b>مسئله</b><span>درد یا Job باید واقعی و مهم باشد.</span></div><div class="flowItem"><em>۳</em><b>نتیجه</b><span>مشتری باید خروجی را لمس کند.</span></div><div class="flowItem"><em>۴</em><b>تمایز</b><span>باید نسبت به گزینه‌ها دلیل انتخاب بسازد.</span></div><div class="flowItem"><em>۵</em><b>باور</b><span>وعده بدون شواهد کافی، اعتماد نمی‌سازد.</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section>
+<section class="slide" data-chapter="8" data-key="ch8-cover">
+<div class="meta"><span class="pill">فصل ۸</span><span class="slideNo"></span></div>
+<div class="content grid2"><div><div class="kicker">Offer Design</div><h1>طراحی پیشنهاد فروش؛ تبدیل ارزش به انتخاب قابل خرید</h1><p class="lead">در این فصل، ارزش پیشنهادی به یک پیشنهاد مشخص، ملموس و قابل اقدام تبدیل می‌شود؛ پیشنهادی که مشتری بتواند با اطمینان درباره آن تصمیم بگیرد.</p><div class="tag"><i></i> فصل ۸: ساخت Offer قدرتمند</div></div><div class="offerHero"><h3>سؤال محوری فصل</h3><p>دقیقاً چه چیزی را، با چه شرایطی، به چه کسی، با چه قیمتی و با چه دلیلی برای اقدام ارائه می‌کنیم؟</p></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section><section class="slide" data-chapter="8" data-key="offer-definition">
+<div class="meta"><span class="pill">تعریف Offer</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Definition</div><h2>Offer پیشنهاد فروش مشخصی است که مشتری را به خرید، ثبت‌نام، رزرو، درخواست دمو یا اقدام بعدی نزدیک می‌کند.</h2><div class="quoteBox">Offer فقط محصول نیست؛ ترکیبی از ارزش، محصول، قیمت، کاهش ریسک، شواهد اعتماد و دعوت به اقدام است.</div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section><section class="slide" data-chapter="8" data-key="offer-vs-value">
+<div class="meta"><span class="pill">Value Proposition vs Offer</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Strategic Difference</div><h2>Value Proposition می‌گوید چرا ارزشمندیم؛ Offer مشخص می‌کند این ارزش را دقیقاً در چه قالبی می‌فروشیم.</h2><table class="matrix"><thead><tr><th>مفهوم</th><th>سؤال اصلی</th><th>نمونه</th></tr></thead><tbody><tr><td>Value Proposition</td><td>چه ارزشی به مشتری می‌دهیم؟</td><td>برنامه تغذیه ساده و شخصی‌سازی‌شده برای زنان شاغل</td></tr><tr><td>Offer</td><td>این ارزش را دقیقاً در چه قالبی می‌فروشیم؟</td><td>پکیج ۸ هفته‌ای شامل ارزیابی، برنامه اختصاصی، پیگیری و پشتیبانی</td></tr></tbody></table></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section><section class="slide" data-chapter="8" data-key="offer-why">
+<div class="meta"><span class="pill">چرا Offer مهم است؟</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">The Conversion Gap</div><h2>گاهی محصول خوب است و ارزش پیشنهادی هم روشن است، اما فروش اتفاق نمی‌افتد؛ چون Offer مبهم است.</h2><div class="grid3"><div class="card"><h3>ابهام در دریافت</h3><p class="smallLead">مشتری نمی‌داند دقیقاً چه چیزی می‌گیرد.</p></div><div class="card"><h3>ابهام در مسیر</h3><p class="smallLead">فرایند همکاری، زمان و مراحل مشخص نیست.</p></div><div class="card"><h3>ابهام در ریسک</h3><p class="smallLead">مشتری نمی‌داند اگر نتیجه نگرفت چه می‌شود.</p></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section><section class="slide" data-chapter="8" data-key="offer-components">
+<div class="meta"><span class="pill">اجزای Offer قدرتمند</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Offer Stack</div><h2>یک Offer حرفه‌ای از چند جزء مکمل ساخته می‌شود؛ هر جزء باید بخشی از ابهام یا ریسک خرید را کم کند.</h2><div class="offerStack"><div class="offerCard" data-n="۱"><b>مشتری هدف</b><span>پیشنهاد برای چه کسی طراحی شده است؟</span></div><div class="offerCard" data-n="۲"><b>مسئله خرید</b><span>چه موقعیت یا درد واقعی را هدف می‌گیرد؟</span></div><div class="offerCard" data-n="۳"><b>نتیجه واضح</b><span>مشتری به چه خروجی‌ای نزدیک می‌شود؟</span></div><div class="offerCard" data-n="۴"><b>پکیج</b><span>دقیقاً چه اجزایی دریافت می‌کند؟</span></div><div class="offerCard" data-n="۵"><b>قیمت و شرایط</b><span>ارزش ادراک‌شده با هزینه هماهنگ است؟</span></div><div class="offerCard" data-n="۶"><b>کاهش ریسک</b><span>چه نگرانی‌هایی از خرید کم می‌شود؟</span></div><div class="offerCard" data-n="۷"><b>شواهد اعتماد</b><span>چرا باید این پیشنهاد را باور کند؟</span></div><div class="offerCard" data-n="۸"><b>CTA</b><span>قدم بعدی ساده و روشن است؟</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section><section class="slide" data-chapter="8" data-key="offer-outcome">
+<div class="meta"><span class="pill">Outcome</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Outcome Design</div><h2>مشتری فقط جلسه، فایل یا برنامه نمی‌خرد؛ او نتیجه، کنترل، آرامش و پیشرفت می‌خواهد.</h2><div class="riskGrid"><div class="riskCard"><b>عملکردی</b><span>کاهش وزن، نظم غذایی، انتخاب بهتر، اجرای ساده‌تر</span></div><div class="riskCard"><b>احساسی</b><span>حس کنترل، آرامش ذهنی، کاهش احساس گناه، اعتمادبه‌نفس</span></div><div class="riskCard"><b>اجتماعی</b><span>حس بهتر در جمع، راحتی در لباس، اطمینان بیشتر از ظاهر</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section><section class="slide" data-chapter="8" data-key="package-design">
+<div class="meta"><span class="pill">طراحی پکیج</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Package Architecture</div><h2>پکیج خوب باید به مشتری نشان دهد چه چیزی دریافت می‌کند و هر جزء چه مانعی را کم می‌کند.</h2><table class="matrix"><thead><tr><th>جزء پکیج</th><th>نقش در ادراک ارزش</th></tr></thead><tbody><tr><td>جلسه ارزیابی اولیه</td><td>شروع مسیر را شخصی‌سازی و اعتماد اولیه ایجاد می‌کند.</td></tr><tr><td>برنامه اختصاصی</td><td>وعده اصلی را ملموس و قابل اجرا می‌کند.</td></tr><tr><td>چک‌این هفتگی</td><td>ریسک رها کردن مسیر را کاهش می‌دهد.</td></tr><tr><td>پشتیبانی واتساپی</td><td>حس همراهی و پاسخ‌گویی در لحظه ایجاد می‌کند.</td></tr><tr><td>راهنمای محل کار و مهمانی</td><td>اصطکاک اجرایی در موقعیت‌های واقعی را کم می‌کند.</td></tr></tbody></table></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section><section class="slide" data-chapter="8" data-key="pricing-risk">
+<div class="meta"><span class="pill">قیمت و ریسک</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Price &amp; Risk</div><h2>قیمت فقط عدد نیست؛ بخشی از پیام برند، جایگاه‌سازی و ارزش ادراک‌شده است.</h2><div class="grid4"><div class="card"><h3>ارزش دریافتی</h3><p class="smallLead">قیمت باید بعد از روشن شدن ارزش دیده شود.</p></div><div class="card"><h3>جایگاه برند</h3><p class="smallLead">ارزان یا گران بودن، پیام ذهنی می‌سازد.</p></div><div class="card"><h3>شرایط پرداخت</h3><p class="smallLead">مانع ورود را بدون تخریب ارزش کم می‌کند.</p></div><div class="card"><h3>کاهش ریسک</h3><p class="smallLead">ضمانت، نمونه، مشاوره یا شروع کم‌ریسک.</p></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section><section class="slide" data-chapter="8" data-key="offer-funnel-levels">
+<div class="meta"><span class="pill">Offer در قیف فروش</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Offer Ladder</div><h2>همه مشتریان آماده خرید اصلی نیستند؛ برای هر سطح آمادگی، Offer مناسب‌تری لازم است.</h2><div class="offerLadder"><div class="ladderStep"><em>۱</em><b>Lead Magnet</b><span>ارزش رایگان برای شروع ارتباط</span></div><div class="ladderStep"><em>۲</em><b>Tripwire</b><span>پیشنهاد کوچک و کم‌ریسک</span></div><div class="ladderStep"><em>۳</em><b>Core Offer</b><span>پیشنهاد اصلی کسب‌وکار</span></div><div class="ladderStep"><em>۴</em><b>Premium</b><span>نسخه سطح بالاتر برای مشتری جدی‌تر</span></div><div class="ladderStep"><em>۵</em><b>Continuity</b><span>پیشنهاد ادامه‌دار برای حفظ رابطه</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section><section class="slide" data-chapter="8" data-key="offer-sales-page">
+<div class="meta"><span class="pill">صفحه فروش بر اساس Offer</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Sales Page Structure</div><h2>وقتی Offer آماده شد، صفحه فروش باید همان منطق را مرحله‌به‌مرحله نمایش دهد.</h2><div class="flow"><div class="flowItem"><em>۱</em><b>Hero</b><span>وعده اصلی و CTA</span></div><div class="flowItem"><em>۲</em><b>Pain</b><span>بازتاب مسئله مشتری</span></div><div class="flowItem"><em>۳</em><b>Mechanism</b><span>روش ایجاد ارزش</span></div><div class="flowItem"><em>۴</em><b>Proof</b><span>شواهد اعتماد و کاهش ریسک</span></div><div class="flowItem"><em>۵</em><b>CTA</b><span>قدم بعدی ساده و روشن</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section><section class="slide" data-chapter="8" data-key="offer-mistakes">
+<div class="meta"><span class="pill">اشتباهات رایج</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Common Mistakes</div><h2>Offer ضعیف معمولاً از ابهام، ارزش‌سازی ناکافی یا CTA نامشخص آسیب می‌بیند.</h2><div class="segMap"><div class="segCard" data-code="۱"><b>فقط نام محصول</b><span>به جای توضیح ارزش و نتیجه، فقط اسم خدمت گفته می‌شود.</span></div><div class="segCard" data-code="۲"><b>خروجی نامشخص</b><span>مشتری نمی‌داند در پایان چه چیزی خواهد داشت.</span></div><div class="segCard" data-code="۳"><b>فرایند مبهم</b><span>وقتی مسیر روشن نیست، ریسک ذهنی بالا می‌رود.</span></div><div class="segCard" data-code="۴"><b>قیمت قبل از ارزش</b><span>اگر ارزش ساخته نشود، مشتری فقط عدد را می‌بیند.</span></div><div class="segCard" data-code="۵"><b>Bonus نامرتبط</b><span>مزایای اضافه اگر مانع واقعی را کم نکنند، ارزش نمی‌سازند.</span></div><div class="segCard" data-code="۶"><b>CTA سنگین</b><span>قدم بعدی با سطح آمادگی مشتری هماهنگ نیست.</span></div></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section><section class="slide" data-chapter="8" data-key="offer-summary">
+<div class="meta"><span class="pill">جمع‌بندی فصل ۸</span><span class="slideNo"></span></div>
+<div class="content"><div class="kicker">Offer Design Summary</div><h2>Design Offer یعنی تبدیل ارزش پیشنهادی به یک پیشنهاد فروش مشخص، قابل فهم و قابل اقدام.</h2><div class="valueEquation">مشتری هدف + مسئله مشخص + نتیجه مطلوب + پکیج شفاف + کاهش ریسک + شواهد اعتماد + CTA واضح = <span>Offer قدرتمند</span></div></div>
+<div class="footer"><span></span><span class="teacher">استاد: <b>دکتر احسان آذرنیک</b></span></div>
+</section></div>
+</main>
+</div>
+<script>
+(function(){
+  const pd = s => String(s).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const bar = document.getElementById('bar');
+  const chapterNav = document.getElementById('chapterNav');
+  const themeBtn = document.getElementById('themeBtn');
+  const chapters = [
+    {n:4,t:'STP',s:'بخش‌بندی، انتخاب هدف، جایگاه اولیه'},
+    {n:5,t:'Persona',s:'تبدیل سگمنت به انسان واقعی'},
+    {n:6,t:'Positioning',s:'ساخت جایگاه ذهنی قابل دفاع'},
+    {n:7,t:'Value Proposition',s:'دلیل توجه، اعتماد و خرید'},
+    {n:8,t:'Offer Design',s:'تبدیل ارزش به پیشنهاد قابل خرید'}
+  ];
+  let current = 0;
+  chapters.forEach(ch=>{
+    const btn=document.createElement('button'); btn.className='navBtn'; btn.dataset.chapter=String(ch.n);
+    btn.innerHTML=`<span class="navNum">${pd(ch.n)}</span><span class="navText"><b>فصل ${pd(ch.n)}</b><span>${ch.t} — ${ch.s}</span></span>`;
+    btn.addEventListener('click',()=>goToChapter(ch.n)); chapterNav.appendChild(btn);
+  });
+  function updateNumbers(){
+    const byChapter = {};
+    slides.forEach(s=>{const ch=s.dataset.chapter || 'all'; (byChapter[ch] ||= []).push(s);});
+    slides.forEach(s=>{const no=s.querySelector('.slideNo'); if(!no) return; const ch=s.dataset.chapter || 'all'; const group=byChapter[ch]; no.textContent=pd(`${group.indexOf(s)+1} / ${group.length}`);});
+  }
+  function allNav(){return Array.from(document.querySelectorAll('.navBtn'))}
+  function updateActiveNav(){const ch=slides[current].dataset.chapter; allNav().forEach(b=>b.classList.toggle('active', b.dataset.chapter===ch));}
+  function show(i){current=(i+slides.length)%slides.length; slides.forEach((s,idx)=>s.classList.toggle('active',idx===current)); bar.style.width=((current+1)/slides.length*100)+'%'; updateNumbers(); updateActiveNav();}
+  function goToChapter(n){const idx=slides.findIndex(s=>s.dataset.chapter===String(n)); if(idx>=0) show(idx);}
+  function setTheme(theme){document.documentElement.dataset.theme=theme; localStorage.setItem('marketingTheme',theme); themeBtn.textContent=theme==='dark'?'حالت روز':'حالت شب'}
+  themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+  function fullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();}else{document.exitFullscreen && document.exitFullscreen();}}
+  document.getElementById('fsBtn').addEventListener('click',fullscreen);
+  document.addEventListener('keydown',e=>{if(['ArrowRight','PageUp'].includes(e.key)) show(current-1); if(['ArrowLeft','PageDown',' '].includes(e.key)){e.preventDefault(); show(current+1)} if(e.key.toLowerCase()==='t') setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'); if(e.key.toLowerCase()==='f') fullscreen();});
+  setTheme(localStorage.getItem('marketingTheme') || 'light');
+  show(0);
+})();
+</script>
+</body>
+</html>
